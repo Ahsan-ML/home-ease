@@ -4,11 +4,6 @@ const express = require("express");
 const cors = require("cors");
 const connectDB = require("./config/db");
 
-if (!process.env.JWT_SECRET) {
-  console.error("Missing JWT_SECRET in .env file");
-  process.exit(1);
-}
-
 const app = express();
 
 // ----- Middleware (runs on every request) -----
@@ -26,6 +21,17 @@ app.use(cors({
   }
 }));
 app.use(express.json());  // lets us read JSON sent in request bodies
+
+// Vercel may reuse a warm function, so connect lazily and share the connection.
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error("MongoDB connection failed:", error.message);
+    res.status(503).json({ message: "Database is temporarily unavailable" });
+  }
+});
 
 // ----- Routes -----
 app.get("/", (req, res) => {
@@ -54,6 +60,17 @@ app.use((error, req, res, next) => {
 
 // ----- Start -----
 const PORT = process.env.PORT || 5000;
-connectDB().then(() => {
-  app.listen(PORT, () => console.log("Server running on http://localhost:" + PORT));
-});
+if (require.main === module) {
+  if (!process.env.JWT_SECRET) {
+    console.error("Missing JWT_SECRET environment variable");
+    process.exit(1);
+  }
+  connectDB().then(() => {
+    app.listen(PORT, () => console.log("Server running on http://localhost:" + PORT));
+  }).catch((error) => {
+    console.error("MongoDB connection failed:", error.message);
+    process.exit(1);
+  });
+}
+
+module.exports = app;
