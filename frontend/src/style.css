@@ -1,0 +1,155 @@
+/* HomeEase - simple styles. Bootstrap does most of the work. */
+
+/* Our colors */
+:root {
+  --navy: #0f2547;
+  --orange: #f26a21;
+}
+
+body {
+  background: #f8fafc;
+}
+
+h2 {
+  color: var(--navy);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.navbar-brand {
+  color: var(--navy);
+}
+
+/* Orange button */
+.btn-orange {
+  background: var(--orange);
+  color: white;
+  border: none;
+}
+.btn-orange:hover {
+  background: #d85a15;
+  color: white;
+}
+
+/* Big top section on the home page */
+.hero {
+  background: var(--navy);
+  color: white;
+  padding: 60px 0;
+}
+.hero h1 {
+  font-weight: 800;
+}
+.search-box {
+  max-width: 600px;
+}
+
+/* Category and service cards */
+.card-box {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  height: 100%;
+}
+.category-card {
+  cursor: pointer;
+  text-align: center;
+}
+.category-card:hover {
+  border-color: var(--orange);
+}
+.category-card i {
+  font-size: 2rem;
+  color: var(--orange);
+}
+.price {
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* Status colors */
+.status-Pending   { background: #fef3c7; color: #92400e; }
+.status-Accepted  { background: #dbeafe; color: #1e40af; }
+.status-Completed { background: #dcfce7; color: #166534; }
+.status-Cancelled { background: #fee2e2; color: #991b1b; }
+
+.footer {
+  background: var(--navy);
+  color: #cbd5e1;
+}
+.footer a {
+  color: #cbd5e1;
+  text-decoration: none;
+}
+.footer a:hover {
+  color: var(--orange);
+}
+.footer-links li {
+  margin-bottom: 6px;
+}
+
+/* Google Sign-In button and divider */
+.google-btn {
+  background: #ffffff;
+  color: #1f2937;
+  border: 1px solid #cbd5e1;
+  font-weight: 500;
+  padding: 10px 14px;
+}
+.google-btn:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+.auth-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.8rem;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid #e2e8f0;
+}
+.auth-divider span {
+  padding: 0 10px;
+}
+
+/* Service photo. The icon sits behind the picture as a backup. */
+.photo-box {
+  position: relative;
+  height: 150px;
+  margin: -16px -16px 12px -16px;
+  background: #fff3ec;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.photo-box i {
+  font-size: 3rem;
+  color: var(--orange);
+}
+.photo-box img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* City dropdown in the navbar */
+.city-icon {
+  color: var(--orange);
+}
+.city-select {
+  width: 140px;
+}
+
+/* Booking popup is built with React, so it needs a little help */
+.modal.d-block { overflow-y: auto; }
+.toast-box { z-index: 2000; }
